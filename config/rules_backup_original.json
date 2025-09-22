@@ -1,0 +1,28 @@
+{
+  "global": {
+    "min_income": 20000,
+    "min_credit_score": 650,
+    "rule_weight": 0.4,
+    "ml_weight": 0.6
+  },
+  "per_doc": {
+    "electricity_bill": {
+      "points": 150,
+      "max_overdue": 1
+    },
+    "mobile_bill": {
+      "points": 100,
+      "max_overdue": 1
+    },
+    "water_bill": {
+      "points": 100,
+      "max_overdue": 1
+    },
+    "bank_statement": {
+      "points": 200
+    },
+    "salary_slip": {
+      "points": 400
+    }
+  }
+}

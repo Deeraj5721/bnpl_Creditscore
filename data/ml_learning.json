@@ -1,0 +1,823 @@
+{
+  "payment_consistency_weight": 120,
+  "amount_stability_weight": 100,
+  "regularity_weight": 100,
+  "optimal_gap_days": 25.5,
+  "gap_tolerance": 5,
+  "interaction_count": 58,
+  "patterns_learned": [],
+  "interactions": [
+    {
+      "timestamp": "2025-09-18T14:51:55.823386",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 259.81308411214957,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T14:58:56.195176",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 259.81308411214957,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T14:59:15.251803",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 241.76991150442478,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:00:06.212951",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 241.76991150442478,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:11:20.564899",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 259.81308411214957,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:12:08.328877",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 86.65929203539822,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:12:40.330461",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2473.3333333333335,
+        "amount_variance": 50088.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.8333333333333334,
+        "category": "electricity_bill"
+      },
+      "ml_score": 132.94025157232704,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:13:09.517570",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 86.65929203539822,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:24:18.674478",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 151.07476635514018,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:41:40.319860",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 151.07476635514018,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:42:10.924234",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 86.65929203539822,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:48:11.767778",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 151.07476635514018,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:48:31.529950",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 86.65929203539822,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:53:48.260782",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 86.65929203539822,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:55:43.264436",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 86.65929203539822,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:56:04.121591",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 91.76991150442477,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:57:33.719134",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 91.76991150442477,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T15:59:24.751034",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 91.76991150442477,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T16:00:01.797001",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 91.76991150442477,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T16:30:10.866282",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 91.76991150442477,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T16:34:33.773545",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 96.88053097345133,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-18T16:45:23.185864",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 96.88053097345133,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:25:23.806140",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 63.55140186915887,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:25:47.383043",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 44.38053097345132,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:26:04.985005",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2473.3333333333335,
+        "amount_variance": 50088.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 60.943396226415096,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:26:17.077707",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 67.28971962616822,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:30:27.662998",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 67.28971962616822,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:33:06.627882",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 177.28971962616822,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:33:21.782178",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 101.99115044247787,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:33:33.003483",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2473.3333333333335,
+        "amount_variance": 50088.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.8333333333333334,
+        "category": "electricity_bill"
+      },
+      "ml_score": 156.19496855345915,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:39:04.206274",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 186.02803738317755,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:39:24.354257",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 107.10176991150442,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T11:39:35.032168",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2473.3333333333335,
+        "amount_variance": 50088.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.8333333333333334,
+        "category": "electricity_bill"
+      },
+      "ml_score": 163.94654088050316,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T12:13:58.395108",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 186.02803738317755,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T12:14:06.731804",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 107.10176991150442,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-19T12:14:13.866254",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2473.3333333333335,
+        "amount_variance": 50088.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.8333333333333334,
+        "category": "electricity_bill"
+      },
+      "ml_score": 171.69811320754718,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-22T10:33:31.060567",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2473.3333333333335,
+        "amount_variance": 50088.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.8333333333333334,
+        "category": "electricity_bill"
+      },
+      "ml_score": 171.69811320754718,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-22T10:33:40.411664",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2636.6666666666665,
+        "amount_variance": 190555.55555555553,
+        "date_span_days": 153,
+        "payment_consistency": 0.5,
+        "category": "electricity_bill"
+      },
+      "ml_score": 112.21238938053096,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-22T10:33:48.579547",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2496.6666666666665,
+        "amount_variance": 54988.88888888888,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "electricity_bill"
+      },
+      "ml_score": 194.76635514018693,
+      "bill_count": 6,
+      "category": "electricity_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:04:18.842624",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 668.5,
+        "amount_variance": 7431.25,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 179.3118922961855,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:05:13.728341",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 668.5,
+        "amount_variance": 7431.25,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 179.3118922961855,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:05:51.290713",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 656.8333333333334,
+        "amount_variance": 3869.1388888888887,
+        "date_span_days": 153,
+        "payment_consistency": 0.6666666666666666,
+        "category": "mobile_bill"
+      },
+      "ml_score": 150.61659477290027,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:06:17.121397",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 645.1666666666666,
+        "amount_variance": 2661.8055555555557,
+        "date_span_days": 153,
+        "payment_consistency": 0.3333333333333333,
+        "category": "mobile_bill"
+      },
+      "ml_score": 117.52518729010592,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:06:39.691912",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 15000.0,
+        "amount_variance": 0.0,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 220.0,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:06:54.146858",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 15000.0,
+        "amount_variance": 0.0,
+        "date_span_days": 153,
+        "payment_consistency": 0.6666666666666666,
+        "category": "mobile_bill"
+      },
+      "ml_score": 180.0,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:11:58.366785",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2022.6666666666667,
+        "amount_variance": 184446.22222222222,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 158.94199077125904,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:12:42.679815",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 1616.1666666666667,
+        "amount_variance": 205237.13888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.6666666666666666,
+        "category": "mobile_bill"
+      },
+      "ml_score": 100.61462307930289,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:29:00.921455",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2022.6666666666667,
+        "amount_variance": 184446.22222222222,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 158.94199077125904,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:43:26.519058",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2022.6666666666667,
+        "amount_variance": 184446.22222222222,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 158.94199077125904,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:44:00.833661",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2022.6666666666667,
+        "amount_variance": 184446.22222222222,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 158.94199077125904,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T14:50:54.681913",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2022.6666666666667,
+        "amount_variance": 184446.22222222222,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 158.94199077125904,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T15:02:03.350935",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 2022.6666666666667,
+        "amount_variance": 184446.22222222222,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 158.94199077125904,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T15:02:22.371304",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 668.5,
+        "amount_variance": 7431.25,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 179.3118922961855,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T15:03:26.444534",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 1616.1666666666667,
+        "amount_variance": 205237.13888888888,
+        "date_span_days": 153,
+        "payment_consistency": 0.6666666666666666,
+        "category": "mobile_bill"
+      },
+      "ml_score": 100.61462307930289,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T15:03:48.815387",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 1789.5,
+        "amount_variance": 246868.91666666666,
+        "date_span_days": 153,
+        "payment_consistency": 0.3333333333333333,
+        "category": "mobile_bill"
+      },
+      "ml_score": 68.8069293098631,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T15:18:17.512132",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 1789.5,
+        "amount_variance": 246868.91666666666,
+        "date_span_days": 153,
+        "payment_consistency": 0.3333333333333333,
+        "category": "mobile_bill"
+      },
+      "ml_score": 68.8069293098631,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T16:51:08.687791",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 668.5,
+        "amount_variance": 7431.25,
+        "date_span_days": 153,
+        "payment_consistency": 1.0,
+        "category": "mobile_bill"
+      },
+      "ml_score": 179.3118922961855,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    },
+    {
+      "timestamp": "2025-09-22T16:52:33.523843",
+      "features": {
+        "bill_count": 6,
+        "avg_amount": 656.8333333333334,
+        "amount_variance": 3869.1388888888887,
+        "date_span_days": 153,
+        "payment_consistency": 0.6666666666666666,
+        "category": "mobile_bill"
+      },
+      "ml_score": 150.61659477290027,
+      "bill_count": 6,
+      "category": "mobile_bill"
+    }
+  ]
+}

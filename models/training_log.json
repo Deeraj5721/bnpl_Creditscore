@@ -1,0 +1,21 @@
+{
+  "last_training": "2025-09-18T10:24:10.365717",
+  "rules_hash": "6883152085321399452",
+  "training_samples": 1005,
+  "last_sample_count": 1005,
+  "model_performance": {
+    "mse": 504.1507951655127,
+    "r2_score": 0.9760650117799691,
+    "features_used": [
+      "total_amount",
+      "overdue_count",
+      "avg_monthly",
+      "income",
+      "primary_balance",
+      "balance_confidence",
+      "has_valid_date",
+      "date_score_adjustment"
+    ]
+  },
+  "retrain_reason": "Business rules have changed"
+}

@@ -1,0 +1,527 @@
+{
+  "version": "2.0",
+  "last_updated": "2025-01-17",
+
+  "eligibility_criteria": {
+    "min_income": 300000,
+    "max_income": 10000000,
+    "min_credit_score": 600,
+    "max_credit_score": 900,
+    "max_allowed_late_payments": 1,
+    "min_income_to_debt_ratio": 2.5,
+    "min_payment_history_months": 3,
+    "min_balance_for_eligibility": 25000,
+    "note": "Income values are in INR. 300k INR = ~3.6k USD. Balance-based approval available for accounts with 25k+ balance"
+  },
+
+  "balance_based_eligibility": {
+    "enable_balance_approval": true,
+    "min_balance_thresholds": {
+      "basic": {"balance": 50000, "max_bnpl": 10000, "score_bonus": 100},
+      "silver": {"balance": 100000, "max_bnpl": 25000, "score_bonus": 200},
+      "gold": {"balance": 200000, "max_bnpl": 50000, "score_bonus": 300},
+      "platinum": {"balance": 500000, "max_bnpl": 100000, "score_bonus": 400}
+    },
+    "balance_to_bnpl_ratio": 0.1,
+    "note": "Balance-based approval allows users with sufficient bank balance to qualify even with lower traditional scores"
+  },
+
+  "scoring_weights": {
+    "ml_model_weight": 0.4,
+    "rule_based_weight": 0.6
+  },
+
+  "payment_behavior_scores": {
+    "early_payment": 150,
+    "on_time_payment": 100,
+    "late_1_15_days": -30,
+    "late_16_30_days": -60,
+    "late_30_plus_days": -150,
+    "missed_payment": -200
+  },
+
+  "income_range_scores": {
+    "below_25000": 0,
+    "25000_50000": 200,
+    "50000_100000": 350,
+    "100000_200000": 450,
+    "above_200000": 500
+  },
+
+  "bill_amount_eligibility": {
+    "low_risk": {
+      "min": 5000,
+      "max": 50000,
+      "score_modifier": 50,
+      "max_bnpl_percent": 100,
+      "note": "INR 5k-50k (~$60-600)"
+    },
+    "medium_risk": {
+      "min": 50001,
+      "max": 250000,
+      "score_modifier": 0,
+      "max_bnpl_percent": 75,
+      "note": "INR 50k-250k (~$600-3000)"
+    },
+    "high_risk": {
+      "min": 250001,
+      "max": 1000000,
+      "score_modifier": -50,
+      "max_bnpl_percent": 50,
+      "note": "INR 250k-1M (~$3000-12000)"
+    }
+  },
+
+  "document_type_points": {
+    "bank_statement": 200,
+    "salary_slip": 300,
+    "payslip": 300,
+    "electricity_bill": 100,
+    "mobile_bill": 75,
+    "water_bill": 75,
+    "credit_card_statement": 150,
+    "tax_return": 250,
+    "other": 50
+  },
+
+  "final_score_thresholds": {
+    "excellent": {"min": 800, "max": 900, "bnpl_multiplier": 3.0, "label": "Excellent"},
+    "good": {"min": 700, "max": 799, "bnpl_multiplier": 2.5, "label": "Good"},
+    "fair": {"min": 600, "max": 699, "bnpl_multiplier": 2.0, "label": "Fair"},
+    "poor": {"min": 500, "max": 599, "bnpl_multiplier": 1.0, "label": "Poor"},
+    "rejected": {"min": 0, "max": 499, "bnpl_multiplier": 0, "label": "Rejected"}
+  },
+
+  "overdue_penalties": {
+    "0_overdue": 200,
+    "1_overdue": 50,
+    "2_overdue": -50,
+    "3_overdue": -150,
+    "4_plus_overdue": -300
+  },
+
+  "currency_settings": {
+    "auto_detect": false,
+    "fixed_currency": "INR",
+    "default_currency": "INR",
+    "skip_normalization": true,
+    "note": "Currently optimized for INR only. Set skip_normalization to false when training with multiple currencies."
+  },
+
+  "file_type_rules": {
+    "bank_statement": {
+      "required_fields": ["balance", "date", "transactions"],
+      "min_balance": 25000,
+      "max_statement_age_days": 90,
+      "min_transaction_history_days": 30,
+      "required_balance_currencies": ["INR"],
+      "validation_rules": {
+        "balance_must_be_positive": true,
+        "require_recent_transactions": true,
+        "min_transactions_count": 3
+      },
+      "scoring_weights": {
+        "balance_weight": 0.4,
+        "transaction_history_weight": 0.3,
+        "recency_weight": 0.3
+      },
+      "approval_conditions": {
+        "auto_approve_balance": 200000,
+        "manual_review_balance": 50000,
+        "reject_below_balance": 10000
+      }
+    },
+
+    "salary_slip": {
+      "required_fields": ["salary_amount", "date", "employer"],
+      "min_salary": 25000,
+      "max_slip_age_days": 60,
+      "validation_rules": {
+        "require_employer_details": true,
+        "validate_salary_consistency": true
+      },
+      "scoring_weights": {
+        "salary_amount_weight": 0.6,
+        "recency_weight": 0.4
+      }
+    },
+
+    "electricity_bill": {
+      "required_fields": ["amount", "due_date", "payment_status"],
+      "max_bill_age_days": 120,
+      "max_allowed_amount": 10000,
+      "validation_rules": {
+        "check_payment_status": true,
+        "validate_reasonable_amount": true
+      },
+      "scoring_impact": {
+        "paid_on_time": 50,
+        "paid_late": -20,
+        "unpaid": -100
+      }
+    },
+
+    "mobile_bill": {
+      "required_fields": ["amount", "due_date"],
+      "max_bill_age_days": 90,
+      "max_allowed_amount": 5000,
+      "validation_rules": {
+        "validate_reasonable_amount": true
+      },
+      "scoring_impact": {
+        "paid_on_time": 30,
+        "paid_late": -10,
+        "unpaid": -50
+      }
+    },
+
+    "water_bill": {
+      "required_fields": ["amount", "due_date"],
+      "max_bill_age_days": 120,
+      "max_allowed_amount": 3000,
+      "validation_rules": {
+        "validate_reasonable_amount": true
+      },
+      "scoring_impact": {
+        "paid_on_time": 40,
+        "paid_late": -15,
+        "unpaid": -75
+      }
+    },
+
+    "credit_card_statement": {
+      "required_fields": ["balance", "minimum_due", "payment_due_date"],
+      "max_statement_age_days": 60,
+      "validation_rules": {
+        "check_credit_utilization": true,
+        "validate_payment_history": true
+      },
+      "scoring_rules": {
+        "low_utilization_bonus": 100,
+        "high_utilization_penalty": -150,
+        "utilization_threshold": 0.7
+      }
+    }
+  },
+
+  "date_validation_rules": {
+    "enable_date_checks": true,
+    "require_balance_date": true,
+    "reject_if_no_date": true,
+    "date_formats": [
+      "%d-%m-%Y", "%d/%m/%Y", "%Y-%m-%d",
+      "%d %b %Y", "%d %B %Y", "%b %d, %Y"
+    ],
+
+    "document_type_age_limits": {
+      "bank_statement": {
+        "max_balance_age_days": 90,
+        "max_statement_age_days": 180,
+        "critical_balance_age_days": 180,
+        "warning_age_days": 60,
+        "note": "Bank balances older than 90 days are rejected, statements older than 180 days"
+      },
+      "salary_slip": {
+        "max_balance_age_days": 60,
+        "max_statement_age_days": 90,
+        "critical_balance_age_days": 120,
+        "warning_age_days": 30,
+        "note": "Salary slips older than 60 days for balance, 90 days for document are rejected"
+      },
+      "credit_card_statement": {
+        "max_balance_age_days": 45,
+        "max_statement_age_days": 120,
+        "critical_balance_age_days": 90,
+        "warning_age_days": 30,
+        "note": "Credit card balances older than 45 days are rejected"
+      },
+      "electricity_bill": {
+        "max_balance_age_days": 120,
+        "max_statement_age_days": 150,
+        "critical_balance_age_days": 180,
+        "warning_age_days": 90,
+        "note": "Utility bills can be older but balance info should be recent"
+      },
+      "mobile_bill": {
+        "max_balance_age_days": 90,
+        "max_statement_age_days": 120,
+        "critical_balance_age_days": 150,
+        "warning_age_days": 60,
+        "note": "Mobile bills with balance info older than 90 days are rejected"
+      },
+      "water_bill": {
+        "max_balance_age_days": 120,
+        "max_statement_age_days": 150,
+        "critical_balance_age_days": 180,
+        "warning_age_days": 90,
+        "note": "Water bills can be older but balance should be recent"
+      },
+      "other": {
+        "max_balance_age_days": 30,
+        "max_statement_age_days": 60,
+        "critical_balance_age_days": 90,
+        "warning_age_days": 15,
+        "note": "Unknown document types have strict date requirements"
+      }
+    },
+
+    "global_defaults": {
+      "max_balance_age_days": 90,
+      "max_statement_age_days": 180,
+      "critical_balance_age_days": 270,
+      "warning_age_days": 60,
+      "note": "Default limits when document type is not specified"
+    },
+
+    "date_scoring_impact": {
+      "recent_document_bonus": 50,
+      "warning_age_penalty": -25,
+      "old_document_penalty": -100,
+      "critical_age_penalty": -200,
+      "no_date_penalty": -300,
+      "note": "Score adjustments based on document age"
+    },
+
+    "admin_configurable": {
+      "can_modify_age_limits": true,
+      "can_add_new_document_types": true,
+      "can_disable_date_checks": true,
+      "emergency_override_enabled": false,
+      "override_current_date": null,
+      "date_source_priority": ["external_api", "admin_override", "cached", "system_clock"],
+      "note": "Admin can configure date validation rules and override current date for testing",
+      "examples": {
+        "override_current_date": "2025-01-15",
+        "disable_for_testing": "Set override_current_date to test with specific dates"
+      }
+    }
+  },
+
+  "alternative_credit_system": {
+    "description": "For users without bank statements - bill-only credit scoring",
+    "enabled": true,
+    "score_range": {"min": 300, "max": 700},
+
+    "credit_score_customization": {
+      "description": "Customize credit scoring without affecting other features",
+      "perfect_payer_target": 600,
+      "good_payer_target": 500,
+      "fair_payer_target": 400,
+      "poor_payer_target": 350,
+
+      "payment_behavior_multipliers": {
+        "on_time_payment_weight": 2.0,
+        "late_payment_weight": 3.0,
+        "consistency_weight": 1.5
+      },
+
+      "score_differentiation": {
+        "min_gap_between_tiers": 100,
+        "reward_recent_improvements": true,
+        "penalize_recent_defaults": true
+      }
+    },
+
+    "risk_categories": {
+      "excellent": {"min": 600, "max": 700, "label": "Excellent", "description": "Outstanding payment history"},
+      "good": {"min": 500, "max": 599, "label": "Good", "description": "Good payment consistency"},
+      "fair": {"min": 400, "max": 499, "label": "Fair", "description": "Acceptable with some concerns"},
+      "poor": {"min": 300, "max": 399, "label": "Poor", "description": "High risk but still eligible"}
+    },
+
+    "enabled_bill_categories": {
+      "electricity_bill": {
+        "enabled": true,
+        "date_requirements": {
+          "min_months_required": 3,
+          "max_months_required": 6,
+          "max_age_days": 180,
+          "max_gap_between_months": 2,
+          "consecutive_required": false,
+          "reject_if_no_date": true
+        },
+        "rule_scoring": {
+          "base_points": 180,
+          "payment_on_time_bonus": 40,
+          "consistent_amount_bonus": 30,
+          "late_payment_penalty": -80,
+          "very_late_penalty": -120,
+          "max_allowed_late_payments": 1,
+          "max_rule_points": 420,
+          "scoring_profile": "balanced"
+        },
+        "scoring_profiles": {
+          "strict": {
+            "payment_on_time_bonus": 30,
+            "late_payment_penalty": -100,
+            "description": "Strict scoring - heavily penalizes late payments"
+          },
+          "balanced": {
+            "payment_on_time_bonus": 40,
+            "late_payment_penalty": -80,
+            "description": "Balanced scoring - fair rewards and penalties"
+          },
+          "lenient": {
+            "payment_on_time_bonus": 50,
+            "late_payment_penalty": -40,
+            "description": "Lenient scoring - more forgiving of occasional late payments"
+          }
+        },
+        "ml_scoring": {
+          "max_points": 280,
+          "pattern_recognition": true,
+          "anomaly_detection": true
+        },
+        "bnpl_calculation": {
+          "method": "average_bill_multiplier",
+          "multipliers_by_score": {
+            "300-350": 0.5,
+            "350-450": 1.0,
+            "450-550": 2.0,
+            "550-700": 3.0
+          },
+          "min_bnpl_amount": 500,
+          "max_bnpl_amount": 15000
+        }
+      },
+
+      "mobile_bill": {
+        "enabled": true,
+        "date_requirements": {
+          "min_months_required": 3,
+          "max_months_required": 6,
+          "max_age_days": 180,
+          "max_gap_between_months": 2,
+          "consecutive_required": false,
+          "reject_if_no_date": true
+        },
+        "rule_scoring": {
+          "base_points": 150,
+          "postpaid_bonus": 40,
+          "payment_consistency_bonus": 30,
+          "plan_upgrade_bonus": 20,
+          "late_payment_penalty": -75,
+          "max_allowed_late_payments": 1,
+          "max_rule_points": 420
+        },
+        "ml_scoring": {
+          "max_points": 280,
+          "pattern_recognition": true
+        },
+        "bnpl_calculation": {
+          "method": "fixed_amount_by_score",
+          "amounts": {
+            "300-350": 500,
+            "350-450": 1500,
+            "450-550": 3000,
+            "550-700": 5000
+          },
+          "min_bnpl_amount": 500,
+          "max_bnpl_amount": 5000
+        }
+      }
+    },
+
+    "scoring_formula": {
+      "rule_weight": 0.8,
+      "ml_weight": 0.2,
+      "description": "Final Score = Rule Score (80%) + ML Score (20%)"
+    },
+
+    "generic_bill_support": {
+      "enabled": true,
+      "auto_learn_patterns": true,
+      "min_confidence_threshold": 0.4,
+      "default_scoring": {
+        "base_points": 120,
+        "payment_on_time_bonus": 15,
+        "consistent_amount_bonus": 20,
+        "late_payment_penalty": -20,
+        "max_allowed_late_payments": 2,
+        "max_rule_points": 350
+      },
+      "ml_scoring": {
+        "max_points": 350,
+        "use_pattern_recognition": true
+      },
+      "bnpl_calculation": {
+        "method": "average_bill_multiplier",
+        "multipliers_by_score": {
+          "300-400": 0.5,
+          "400-500": 1.0,
+          "500-600": 2.0,
+          "600-700": 2.5
+        },
+        "min_bnpl_amount": 500,
+        "max_bnpl_amount": 10000
+      }
+    },
+
+    "dynamic_bill_types": {
+      "description": "Admin can add new bill types here without code changes",
+      "example_format": {
+        "new_bill_type": {
+          "enabled": true,
+          "keywords": ["keyword1", "keyword2"],
+          "amount_patterns": ["total due", "amount payable"],
+          "date_patterns": ["bill date", "due date"],
+          "provider_patterns": ["provider name"],
+          "scoring_rules": "inherit_from_generic"
+        }
+      }
+    }
+  },
+
+  "credit_scoring_configuration": {
+    "description": "Global credit scoring customization - adjust without code changes",
+    "active_profile": "balanced",
+
+    "scoring_adjustments": {
+      "perfect_payer_bonus": 150,
+      "consecutive_ontime_multiplier": 1.2,
+      "late_payment_escalation": {
+        "first_late": -50,
+        "second_late": -100,
+        "third_plus_late": -150
+      },
+      "recovery_bonus": 30,
+      "improvement_trend_bonus": 40
+    },
+
+    "dynamic_scoring_rules": {
+      "enable_dynamic_scoring": true,
+      "min_score_difference_perfect_vs_late": 200,
+      "score_ceiling_for_late_payers": 450,
+      "score_floor_for_perfect_payers": 500
+    },
+
+    "admin_quick_adjustments": {
+      "boost_all_scores_by": 0,
+      "penalty_multiplier": 1.0,
+      "reward_multiplier": 1.0,
+      "apply_to_all_bill_types": true
+    }
+  },
+
+  "admin_configurable_limits": {
+    "can_modify": {
+      "balance_thresholds": true,
+      "date_limits": true,
+      "file_type_rules": true,
+      "scoring_weights": true,
+      "late_payment_limits": true,
+      "risk_categories": true,
+      "credit_scoring": true
+    },
+    "protected_settings": {
+      "core_ml_weights": false,
+      "security_rules": false
+    },
+    "late_payment_policy": {
+      "description": "Admin configurable late payment tolerance",
+      "current_limit": 1,
+      "recommended_range": "1-3",
+      "note": "Currently set to 1 for testing - can be increased for production"
+    }
+  }
+}

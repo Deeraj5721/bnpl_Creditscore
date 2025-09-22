@@ -1,0 +1,120 @@
+{
+  "target_column_patterns": [
+    "credit_score",
+    "score",
+    "rating",
+    "eligibility",
+    "bnpl_score",
+    "final_score",
+    "risk_score",
+    "creditworthiness"
+  ],
+
+  "feature_mappings": {
+    "income": [
+      "income",
+      "salary",
+      "salary_income",
+      "monthly_income",
+      "gross_income",
+      "net_income",
+      "annual_income",
+      "total_income"
+    ],
+    "total_amount": [
+      "total_amount",
+      "bill_amount",
+      "amount_due",
+      "total_bills",
+      "debt_amount",
+      "outstanding_amount",
+      "balance_due",
+      "total_debt"
+    ],
+    "overdue_count": [
+      "overdue_count",
+      "late_payments",
+      "missed_payments",
+      "defaults",
+      "late_count",
+      "overdue_bills",
+      "payment_delays"
+    ],
+    "avg_monthly": [
+      "avg_monthly",
+      "monthly_avg",
+      "average_bill",
+      "avg_amount",
+      "monthly_expense",
+      "avg_payment"
+    ]
+  },
+
+  "optional_features": {
+    "age": ["age", "customer_age", "years"],
+    "employment_type": ["employment", "job_type", "occupation"],
+    "city": ["city", "location", "address"],
+    "past_loans": ["past_loans", "loan_history", "previous_loans"],
+    "bank_balance": ["bank_balance", "account_balance", "balance"],
+    "credit_utilization": ["credit_util", "utilization", "credit_usage"]
+  },
+
+  "derived_features": {
+    "income_to_debt_ratio": ["income", "total_amount"],
+    "payment_consistency": ["overdue_count", "total_records"],
+    "debt_burden": ["total_amount", "income"],
+    "affordability_ratio": ["avg_monthly", "income"]
+  },
+
+  "data_preprocessing": {
+    "handle_missing": "auto",
+    "outlier_detection": true,
+    "feature_scaling": false,
+    "categorical_encoding": "label"
+  },
+
+  "model_params": {
+    "RandomForest": {
+      "n_estimators": 100,
+      "max_depth": 10,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "random_state": 42
+    },
+    "GradientBoosting": {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 5,
+      "subsample": 0.8,
+      "random_state": 42
+    },
+    "XGBoost": {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "random_state": 42
+    }
+  },
+
+  "target_range": [300, 900],
+  "eligibility_threshold": 600,
+
+  "validation": {
+    "test_size": 0.2,
+    "cross_validation_folds": 5,
+    "scoring_metric": "mae"
+  },
+
+  "auto_feature_creation": {
+    "enabled": true,
+    "create_ratios": true,
+    "create_aggregations": true,
+    "interaction_features": false
+  },
+
+  "output_settings": {
+    "save_feature_importance": true,
+    "save_predictions": true,
+    "generate_report": true
+  }
+}
