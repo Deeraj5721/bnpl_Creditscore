@@ -3,10 +3,10 @@
 from fastapi import FastAPI, UploadFile, File
 from typing import List
 from datetime import datetime
-from utils import process_files, calculate_aggregate_metrics, extract_text_from_upload, detect_bill_category_smart, extract_bill_date_smart, extract_bill_amount_smart, validate_bill_dates, calculate_rule_score, calculate_ml_score, calculate_bnpl_amount, get_risk_category
-from rules import apply_rules_combined, load_rules
-from ml_model import predict_credit_score, adaptive_train_model, check_retrain_needed, get_last_training_date
-from hybrid_scorer import HybridScorer
+from app.utils import process_files, calculate_aggregate_metrics, extract_text_from_upload, detect_bill_category_smart, extract_bill_date_smart, extract_bill_amount_smart, validate_bill_dates, calculate_rule_score, calculate_ml_score, calculate_bnpl_amount, get_risk_category
+from app.rules import apply_rules_combined, load_rules
+from app.ml_model import predict_credit_score, adaptive_train_model, check_retrain_needed, get_last_training_date
+from app.hybrid_scorer import HybridScorer
 
 app = FastAPI(title="BNPL Eligibility AI Service", version="2.0")
 
@@ -472,4 +472,4 @@ if __name__ == "__main__":
     print("Starting BNPL Eligibility AI Service...")
     print("Access the API at: http://localhost:8000")
     print("Interactive docs at: http://localhost:8000/docs")
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)

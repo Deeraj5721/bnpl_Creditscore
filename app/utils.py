@@ -5,7 +5,7 @@ import pandas as pd
 from typing import Dict, List
 from datetime import datetime
 from fastapi import UploadFile
-from currency_detector import detect_and_normalize_currency
+from app.currency_detector import detect_and_normalize_currency
 
 # Optional libraries
 try:
