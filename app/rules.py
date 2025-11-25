@@ -197,10 +197,22 @@ def apply_rules_combined(documents_features: List[Dict], ml_score: float = None)
     """
     Apply comprehensive rules to calculate eligibility score.
     Returns: (status_str, reasons_list, numeric_rule_score, additional_info)
+
+    NOTE: This function is for the OLD bank statement system.
+    For the new alternative credit system, use the hybrid_scorer module instead.
     """
     rules = load_rules()
+
+    # Check if using old bank statement system or new alternative credit
+    if "eligibility_criteria" not in rules:
+        # This is the new alternative credit system - should not use this function
+        # Return neutral values - actual scoring happens in hybrid_scorer
+        return "⚠️ Using alternative credit system", ["Using ML-first scoring"], 0, {
+            "note": "This function is deprecated for alternative credit - use hybrid_scorer"
+        }
+
     criteria = rules["eligibility_criteria"]
-    weights = rules["scoring_weights"]
+    weights = rules.get("scoring_weights", {"rule_based_weight": 0.8, "ml_model_weight": 0.2})
 
     score = 0
     reasons = []
@@ -330,7 +342,7 @@ def apply_rules_combined(documents_features: List[Dict], ml_score: float = None)
     return status, reasons, round(final_score, 2), additional_info
 
 def validate_rules(rules_dict: Dict) -> Tuple[bool, List[str]]:
-    """Validate rules configuration for correctness"""
+    """Validate rules configuration for alternative credit system"""
     errors = []
 
     # Check if rules_dict is actually a dictionary
@@ -338,9 +350,8 @@ def validate_rules(rules_dict: Dict) -> Tuple[bool, List[str]]:
         errors.append("Rules must be a dictionary")
         return False, errors
 
-    required_keys = ["eligibility_criteria", "scoring_weights", "payment_behavior_scores",
-                    "income_range_scores", "bill_amount_eligibility", "document_type_points",
-                    "final_score_thresholds", "overdue_penalties"]
+    # For alternative credit system - only validate what's actually used
+    required_keys = ["alternative_credit_system", "payment_behavior_scores"]
 
     for key in required_keys:
         if key not in rules_dict:

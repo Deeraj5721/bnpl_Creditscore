@@ -338,3 +338,173 @@ class HybridScorer:
             return "adaptive"
         else:
             return "balanced"
+
+    def apply_receipt_verification_bonus(
+        self,
+        base_score: float,
+        payment_behavior: Dict,
+        config: Dict = None
+    ) -> Tuple[float, Dict]:
+        """
+        Apply bonuses for receipt-verified payments
+
+        Args:
+            base_score: The base credit score before receipt bonuses
+            payment_behavior: Dict with payment analysis from matched pairs
+            config: Receipt verification config
+
+        Returns:
+            Tuple of (adjusted_score, bonus_breakdown)
+        """
+        if not config:
+            config = self.rules_config.get("receipt_verification", {})
+
+        if not config.get("enabled", False):
+            return base_score, {}
+
+        bonus_breakdown = {}
+        total_bonus = 0
+
+        verification_config = config.get("verification_bonus", {})
+        timing_config = config.get("payment_timing_scoring", {})
+
+        # 1. Verified payment bonus (base bonus for having receipts)
+        if payment_behavior.get("total_matched", 0) > 0:
+            verified_bonus = verification_config.get("verified_payment_bonus", 50)
+            bonus_breakdown["verified_payment_bonus"] = verified_bonus
+            total_bonus += verified_bonus
+
+        # 2. High confidence match bonus
+        avg_confidence = payment_behavior.get("average_match_confidence", 0)
+        if avg_confidence >= 0.9:
+            high_conf_bonus = verification_config.get("high_confidence_match_bonus", 25)
+            bonus_breakdown["high_confidence_match_bonus"] = high_conf_bonus
+            total_bonus += high_conf_bonus
+
+        # 3. All receipts verified bonus (perfect documentation)
+        total_bills = payment_behavior.get("total_bills", 0)
+        total_matched = payment_behavior.get("total_matched", 0)
+        if total_bills > 0 and total_matched == total_bills:
+            all_verified_bonus = verification_config.get("all_receipts_verified_bonus", 100)
+            bonus_breakdown["all_receipts_verified_bonus"] = all_verified_bonus
+            total_bonus += all_verified_bonus
+
+        # 4. Payment timing bonuses/penalties
+        early_count = payment_behavior.get("early_payments", 0)
+        late_count = payment_behavior.get("late_payments", 0)
+        has_fines = payment_behavior.get("has_late_fees", False)
+
+        # Early payment bonus (capped to prevent score inflation)
+        if early_count > 0:
+            per_early_bonus = timing_config.get("early_payment_bonus", 75)
+            # Cap at maximum 3 early payments to prevent excessive bonus
+            capped_early_count = min(early_count, 3)
+            early_bonus = per_early_bonus * capped_early_count
+            bonus_breakdown["early_payment_bonus"] = early_bonus
+            bonus_breakdown["early_payments_counted"] = f"{capped_early_count}/{early_count}"
+            total_bonus += early_bonus
+
+        # Late payment penalty (NO CAP - every late payment should be penalized)
+        if late_count > 0:
+            per_late_penalty = timing_config.get("late_payment_penalty", -125)
+            late_penalty = per_late_penalty * late_count
+            bonus_breakdown["late_payment_penalty"] = late_penalty
+            bonus_breakdown["late_payments_count"] = late_count
+            total_bonus += late_penalty
+
+            # Additional penalty for excessive late payments (more than 2)
+            if late_count > 2:
+                excessive_late_penalty = -50 * (late_count - 2)
+                bonus_breakdown["excessive_late_penalty"] = excessive_late_penalty
+                total_bonus += excessive_late_penalty
+
+        # Fine presence penalty (applied if ANY payment had a fine)
+        if has_fines:
+            fine_penalty = timing_config.get("fine_present_penalty", -50)
+            bonus_breakdown["fine_present_penalty"] = fine_penalty
+            total_bonus += fine_penalty
+
+        # 5. Payment behavior multiplier
+        payment_multiplier = payment_behavior.get("payment_score_multiplier", 1.0)
+        if payment_multiplier != 1.0:
+            multiplier_bonus = base_score * (payment_multiplier - 1.0)
+            bonus_breakdown["payment_behavior_multiplier"] = {
+                "multiplier": payment_multiplier,
+                "bonus": multiplier_bonus
+            }
+            total_bonus += multiplier_bonus
+
+        adjusted_score = base_score + total_bonus
+
+        # CRITICAL: Cap the score at 700 (max for alternative credit scoring)
+        adjusted_score = min(adjusted_score, 700)
+
+        bonus_breakdown["total_bonus"] = total_bonus
+        bonus_breakdown["base_score"] = base_score
+        bonus_breakdown["adjusted_score"] = adjusted_score
+
+        return adjusted_score, bonus_breakdown
+
+    def calculate_receipt_verified_score(
+        self,
+        ml_score: float,
+        rules_score: float,
+        payment_behavior: Dict,
+        features: Dict,
+        reasons: List = None,
+        method: str = "balanced"
+    ) -> Dict:
+        """
+        Calculate hybrid score with receipt verification enhancements
+
+        Args:
+            ml_score: ML model prediction
+            rules_score: Rules-based score
+            payment_behavior: Payment analysis from matched bill-receipt pairs
+            features: Feature dictionary
+            reasons: List of rule-based reasoning strings
+            method: Scoring method to use
+
+        Returns:
+            Dict with final score and detailed breakdown
+        """
+        if reasons is None:
+            reasons = []
+
+        # First calculate base hybrid score
+        base_result = self.calculate_hybrid_score(
+            ml_score=ml_score,
+            rules_score=rules_score,
+            features=features,
+            reasons=reasons,
+            method=method
+        )
+
+        # Apply receipt verification bonuses
+        adjusted_score, bonus_breakdown = self.apply_receipt_verification_bonus(
+            base_score=base_result["final_score"],
+            payment_behavior=payment_behavior,
+            config=self.rules_config.get("receipt_verification", {})
+        )
+
+        # CRITICAL: Ensure final score never exceeds 700 (alternative credit max)
+        final_capped_score = min(int(adjusted_score), 700)
+
+        # Build result
+        result = {
+            "final_score": final_capped_score,
+            "base_hybrid_score": base_result["final_score"],
+            "is_eligible": final_capped_score >= 550,
+            "receipt_verified": payment_behavior.get("total_matched", 0) > 0,
+            "scoring_breakdown": {
+                "ml_score": ml_score,
+                "rules_score": rules_score,
+                "base_hybrid": base_result["final_score"],
+                "receipt_bonuses": bonus_breakdown,
+                "final": final_capped_score
+            },
+            "payment_behavior": payment_behavior,
+            "confidence_metrics": base_result.get("confidence_metrics", {})
+        }
+
+        return result

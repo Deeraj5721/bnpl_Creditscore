@@ -79,6 +79,12 @@ CURRENCY_DATABASE = {
         "patterns": [r"S\$\s*[\d,]+\.?\d*", r"SGD\s*[\d,]+\.?\d*"],
         "rate": 0.74,  # 1 SGD = 0.74 USD (approximate)
         "regions": ["SG", "Singapore"]
+    },
+    "SAR": {
+        "symbols": ["ر.س", "ريال", "SAR", "SR", "Riyal", "Riyals", "Saudi Riyal"],
+        "patterns": [r"ر\.س\s*[\d,]+\.?\d*", r"SAR\s*[\d,]+\.?\d*", r"SR\s*[\d,]+\.?\d*", r"ريال\s*[\d,]+\.?\d*"],
+        "rate": 0.27,  # 1 SAR = 0.27 USD (approximate)
+        "regions": ["SA", "Saudi Arabia", "KSA", "Saudi", "المملكة العربية السعودية"]
     }
 }
 
@@ -195,7 +201,8 @@ def get_regional_income_threshold(currency_code: str) -> Dict[str, float]:
         "AUD": {"min_income": 35000, "good_income": 90000},
         "CNY": {"min_income": 150000, "good_income": 500000},  # ~21k USD, ~70k USD
         "BRL": {"min_income": 120000, "good_income": 400000},  # ~24k USD, ~80k USD
-        "MXN": {"min_income": 400000, "good_income": 1200000}  # ~23k USD, ~70k USD
+        "MXN": {"min_income": 400000, "good_income": 1200000},  # ~23k USD, ~70k USD
+        "SAR": {"min_income": 90000, "good_income": 280000}  # ~24k USD, ~74k USD
     }
 
     return regional_thresholds.get(currency_code, regional_thresholds["USD"])
@@ -204,6 +211,14 @@ def get_regional_income_threshold(currency_code: str) -> Dict[str, float]:
 def get_currency_info(currency_code: str) -> Dict:
     """Get detailed currency information"""
     return CURRENCY_DATABASE.get(currency_code, CURRENCY_DATABASE["USD"])
+
+
+def get_currency_symbol(currency_code: str) -> str:
+    """Get the primary currency symbol for a given currency code"""
+    currency_info = CURRENCY_DATABASE.get(currency_code, CURRENCY_DATABASE["USD"])
+    symbols = currency_info.get("symbols", ["$"])
+    # Return the first symbol (usually the native symbol)
+    return symbols[0] if symbols else "$"
 
 
 def detect_and_normalize_currency(text: str, amounts: Dict, currency_settings: Dict = None) -> Dict:
