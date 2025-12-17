@@ -1,0 +1,386 @@
+[
+  {
+    "filename": "CategoryA_OnTime_Cat_01_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_01_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_01\nName: Linda Brewer\nConsumer ID: CUST56139\nCategory: CategoryA_OnTime\nBill No: 1121\nBill Date: 5-Feb-2025\nDue Date: 6-Feb-2025\nPayment Date: 6-Feb-2025\nUnits Consumed: 273\nTotal Amount: Rs 782\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: Rosariochester\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:34.997600"
+  },
+  {
+    "filename": "CategoryA_OnTime_Cat_01_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_01_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_01\nName: Linda Brewer\nConsumer ID: CUST56139\nCategory: CategoryA_OnTime\nBill No: 1121\nBill Date: 1-Jan-2025\nDue Date: 8-Jan-2025\nPayment Date: 8-Jan-2025\nUnits Consumed: 50\nTotal Amount: Rs 4481\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: Rosariochester\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.051446"
+  },
+  {
+    "filename": "CategoryA_OnTime_Cat_02_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_02_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_02\nName: Mary Hayes\nConsumer ID: CUST87824\nCategory: CategoryA_OnTime\nBill No: 9715\nBill Date: 5-Feb-2025\nDue Date: 9-Feb-2025\nPayment Date: 9-Feb-2025\nUnits Consumed: 403\nTotal Amount: Rs 4788\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: Jasonchester\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.106527"
+  },
+  {
+    "filename": "CategoryA_OnTime_Cat_02_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_02_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_02\nName: Mary Hayes\nConsumer ID: CUST87824\nCategory: CategoryA_OnTime\nBill No: 9715\nBill Date: 1-Jan-2025\nDue Date: 10-Jan-2025\nPayment Date: 10-Jan-2025\nUnits Consumed: 139\nTotal Amount: Rs 2094\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: Jasonchester\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.163459"
+  },
+  {
+    "filename": "CategoryA_OnTime_Cat_03_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_03_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_03\nName: Mr. Alexander Alexander\nConsumer ID: CUST45156\nCategory: CategoryA_OnTime\nBill No: 7341\nBill Date: 3-Feb-2025\nDue Date: 6-Feb-2025\nPayment Date: 6-Feb-2025\nUnits Consumed: 464\nTotal Amount: Rs 2345\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: Jonfurt\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.207459"
+  },
+  {
+    "filename": "CategoryA_OnTime_Cat_03_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_03_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_03\nName: Mr. Alexander Alexander\nConsumer ID: CUST45156\nCategory: CategoryA_OnTime\nBill No: 7341\nBill Date: 1-Jan-2025\nDue Date: 7-Jan-2025\nPayment Date: 7-Jan-2025\nUnits Consumed: 218\nTotal Amount: Rs 3063\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: Jonfurt\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.251494"
+  },
+  {
+    "filename": "CategoryA_OnTime_Cat_04_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_04_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_04\nName: Derek Williams\nConsumer ID: CUST36793\nCategory: CategoryA_OnTime\nBill No: 5615\nBill Date: 1-Feb-2025\nDue Date: 10-Feb-2025\nPayment Date: 10-Feb-2025\nUnits Consumed: 432\nTotal Amount: Rs 829\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: South Zachary\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.300131"
+  },
+  {
+    "filename": "CategoryA_OnTime_Cat_04_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_04_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_04\nName: Derek Williams\nConsumer ID: CUST36793\nCategory: CategoryA_OnTime\nBill No: 5615\nBill Date: 3-Jan-2025\nDue Date: 7-Jan-2025\nPayment Date: 7-Jan-2025\nUnits Consumed: 492\nTotal Amount: Rs 3910\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: South Zachary\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.358739"
+  },
+  {
+    "filename": "CategoryA_OnTime_Cat_05_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_05_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_05\nName: Sandra Bowman\nConsumer ID: CUST39362\nCategory: CategoryA_OnTime\nBill No: 8075\nBill Date: 2-Feb-2025\nDue Date: 10-Feb-2025\nPayment Date: 10-Feb-2025\nUnits Consumed: 97\nTotal Amount: Rs 1253\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: East Timothy\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.415063"
+  },
+  {
+    "filename": "CategoryA_OnTime_Cat_05_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryA_OnTime_Cat_05_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_05\nName: Sandra Bowman\nConsumer ID: CUST39362\nCategory: CategoryA_OnTime\nBill No: 8075\nBill Date: 4-Jan-2025\nDue Date: 8-Jan-2025\nPayment Date: 8-Jan-2025\nUnits Consumed: 252\nTotal Amount: Rs 2875\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: East Timothy\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.469009"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_01_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_01_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_01\nName: Jeffery Olson\nConsumer ID: CUST10874\nCategory: CategoryB_LatePayers\nBill No: 3260\nBill Date: 5-Feb-2025\nDue Date: 9-Feb-2025\nPayment Date: 13-Feb-2025\nUnits Consumed: 197\nTotal Amount: Rs 1261\nFine: Rs 24\nPayment Status: Paid Late\nCity: Lake Nathan\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "late",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 24.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.522837"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_01_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_01_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_01\nName: Jeffery Olson\nConsumer ID: CUST10874\nCategory: CategoryB_LatePayers\nBill No: 3260\nBill Date: 1-Jan-2025\nDue Date: 7-Jan-2025\nPayment Date: 7-Jan-2025\nUnits Consumed: 169\nTotal Amount: Rs 2822\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: Lake Nathan\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.577722"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_02_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_02_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_02\nName: Andrew Farrell\nConsumer ID: CUST40759\nCategory: CategoryB_LatePayers\nBill No: 9189\nBill Date: 4-Feb-2025\nDue Date: 10-Feb-2025\nPayment Date: 16-Feb-2025\nUnits Consumed: 92\nTotal Amount: Rs 3292\nFine: Rs 18\nPayment Status: Paid Late\nCity: West Tanyaside\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "late",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 18.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.618801"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_02_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_02_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_02\nName: Andrew Farrell\nConsumer ID: CUST40759\nCategory: CategoryB_LatePayers\nBill No: 9189\nBill Date: 3-Jan-2025\nDue Date: 8-Jan-2025\nPayment Date: 8-Jan-2025\nUnits Consumed: 294\nTotal Amount: Rs 3850\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: West Tanyaside\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.650268"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_03_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_03_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_03\nName: Scott Ruiz\nConsumer ID: CUST19977\nCategory: CategoryB_LatePayers\nBill No: 9768\nBill Date: 5-Feb-2025\nDue Date: 8-Feb-2025\nPayment Date: 8-Feb-2025\nUnits Consumed: 223\nTotal Amount: Rs 1411\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: Hillmouth\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.706341"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_03_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_03_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_03\nName: Scott Ruiz\nConsumer ID: CUST19977\nCategory: CategoryB_LatePayers\nBill No: 9768\nBill Date: 1-Jan-2025\nDue Date: 10-Jan-2025\nPayment Date: 16-Jan-2025\nUnits Consumed: 375\nTotal Amount: Rs 3552\nFine: Rs 36\nPayment Status: Paid Late\nCity: Hillmouth\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "late",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 36.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.761137"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_04_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_04_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_04\nName: Jessica Austin\nConsumer ID: CUST42182\nCategory: CategoryB_LatePayers\nBill No: 9075\nBill Date: 5-Feb-2025\nDue Date: 10-Feb-2025\nPayment Date: 14-Feb-2025\nUnits Consumed: 242\nTotal Amount: Rs 1015\nFine: Rs 26\nPayment Status: Paid Late\nCity: Port Feliciamouth\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "late",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 26.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.817926"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_04_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_04_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_04\nName: Jessica Austin\nConsumer ID: CUST42182\nCategory: CategoryB_LatePayers\nBill No: 9075\nBill Date: 2-Jan-2025\nDue Date: 6-Jan-2025\nPayment Date: 6-Jan-2025\nUnits Consumed: 413\nTotal Amount: Rs 1248\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: Port Feliciamouth\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.873896"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_05_Feb_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_05_Feb_bill.pdf",
+    "text": "Bill - Feb 2025\nUser ID: Cat_05\nName: Gary Burke\nConsumer ID: CUST89844\nCategory: CategoryB_LatePayers\nBill No: 2113\nBill Date: 4-Feb-2025\nDue Date: 9-Feb-2025\nPayment Date: 9-Feb-2025\nUnits Consumed: 326\nTotal Amount: Rs 1419\nFine: Rs 0\nPayment Status: Paid On-Time\nCity: West Jessemouth\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.924794"
+  },
+  {
+    "filename": "CategoryB_LatePayers_Cat_05_Jan_bill.pdf",
+    "filepath": "Testing Files\\CategoryB_LatePayers_Cat_05_Jan_bill.pdf",
+    "text": "Bill - Jan 2025\nUser ID: Cat_05\nName: Gary Burke\nConsumer ID: CUST89844\nCategory: CategoryB_LatePayers\nBill No: 2113\nBill Date: 5-Jan-2025\nDue Date: 6-Jan-2025\nPayment Date: 18-Jan-2025\nUnits Consumed: 392\nTotal Amount: Rs 3612\nFine: Rs 11\nPayment Status: Paid Late\nCity: West Jessemouth\n",
+    "labels": {
+      "document_type": "bill",
+      "category": "electricity_bill",
+      "payment_timing": "late",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 11.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:20:35.982616"
+  },
+  {
+    "filename": "receipt_ontime_may.pdf",
+    "filepath": "Testing Files/receipts_mixed_6months_unicode.pdf",
+    "text": "Payment Receipt — May 2025\nReceipt No: RCPT-2025-4000 Bill No: BES/2025/05/20000\nPayment Date: 17 May 2025 Amount Paid: ₹1,650.00\nMode: UPI (PhonePe) Txn ID: TXN5000\nNote: Paid on time. Dummy demo receipt.",
+    "labels": {
+      "document_type": "receipt",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:25:00.000000"
+  },
+  {
+    "filename": "receipt_late_june.pdf",
+    "filepath": "Testing Files/receipts_mixed_6months_unicode.pdf",
+    "text": "Payment Receipt — Jun 2025\nReceipt No: RCPT-2025-4001 Bill No: BES/2025/06/20001\nPayment Date: 25 Jun 2025 Amount Paid: ₹1,637.50\nMode: UPI (PhonePe) Txn ID: TXN5001\nNote: Paid late, fine ₹100 applied. Dummy demo receipt.",
+    "labels": {
+      "document_type": "receipt",
+      "category": "electricity_bill",
+      "payment_timing": "late",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 100.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:25:00.000000"
+  },
+  {
+    "filename": "receipt_ontime_july.pdf",
+    "filepath": "Testing Files/receipts_mixed_6months_unicode.pdf",
+    "text": "Payment Receipt — Jul 2025\nReceipt No: RCPT-2025-4002 Bill No: BES/2025/07/20002\nPayment Date: 17 Jul 2025 Amount Paid: ₹1,800.00\nMode: UPI (PhonePe) Txn ID: TXN5002\nNote: Paid on time. Dummy demo receipt.",
+    "labels": {
+      "document_type": "receipt",
+      "category": "electricity_bill",
+      "payment_timing": "on_time",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 0.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:25:00.000000"
+  },
+  {
+    "filename": "receipt_late_sept.pdf",
+    "filepath": "Testing Files/receipts_mixed_6months_unicode.pdf",
+    "text": "Payment Receipt — Sep 2025\nReceipt No: RCPT-2025-4004 Bill No: BES/2025/09/20004\nPayment Date: 25 Sep 2025 Amount Paid: ₹1,975.00\nMode: UPI (PhonePe) Txn ID: TXN5004\nNote: Paid late, fine ₹100 applied. Dummy demo receipt.",
+    "labels": {
+      "document_type": "receipt",
+      "category": "electricity_bill",
+      "payment_timing": "late",
+      "entities": {
+        "bill_amount": null,
+        "due_date": null,
+        "fine_amount": 100.0
+      }
+    },
+    "labeled_at": "2025-10-15T10:25:00.000000"
+  }
+]

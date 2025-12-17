@@ -4,6 +4,13 @@
 
   "note": "Bill-only alternative credit scoring system - no bank statements needed",
 
+  "ml_learning": {
+    "enabled": false,
+    "retrain_interval": 50,
+    "max_interactions": 1000,
+    "note": "Set enabled to true when using real production data. Keep false during testing with dummy data."
+  },
+
   "payment_behavior_scores": {
     "early_payment": 150,
     "on_time_payment": 100,

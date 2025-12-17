@@ -196,9 +196,14 @@ async def alternative_credit_check(files: List[UploadFile] = File(...)):
             # Detect currency from the document (only on first detection)
             if detected_currency_code is None:  # Only detect once
                 currency_info = detect_currency_from_text(content)
-                detected_currency_code = currency_info.get("currency_code", "INR")
-                currency_symbol = get_currency_symbol(detected_currency_code)
-                print(f"DEBUG: Detected currency: {detected_currency_code} ({currency_symbol}) - confidence: {currency_info.get('confidence', 0)}%")
+                detected_currency_code = currency_info.get("currency_code")
+                # Use the actual symbol found in the document if available
+                detected_symbol = currency_info.get("best_symbol")
+
+                # If currency detected, use it; otherwise keep as None for later fallback
+                if detected_currency_code:
+                    currency_symbol = get_currency_symbol(detected_currency_code, detected_symbol)
+                    print(f"DEBUG: Detected currency: {detected_currency_code} ({currency_symbol}) - confidence: {currency_info.get('confidence', 0)}% - symbol from doc: {detected_symbol}")
 
             # Check if it's a bank statement (not allowed)
             # Enhanced bank statement detection
@@ -386,6 +391,10 @@ async def alternative_credit_check(files: List[UploadFile] = File(...)):
         bill_category = list(categorized_bills.keys())[0]
         bills = categorized_bills[bill_category]
 
+        # Sort bills by date (oldest first) - ensures chronological order regardless of upload order
+        bills = sorted(bills, key=lambda b: b.get('date') or b.get('bill_date'))
+        print(f"DEBUG: Bills sorted chronologically by date")
+
         # Validate date requirements
         date_validation = validate_bill_dates(bills, bill_category, alt_config)
         if not date_validation["valid"]:
@@ -408,7 +417,7 @@ async def alternative_credit_check(files: List[UploadFile] = File(...)):
 
             # Build bill details with consistent format
             bill_receipt_details = []
-            for bill in bills:
+            for bill_index, bill in enumerate(bills, 1):
                 # Format due date range if available
                 due_date_display = None
                 if bill.get("due_date"):
@@ -421,7 +430,12 @@ async def alternative_credit_check(files: List[UploadFile] = File(...)):
                     except:
                         due_date_display = "Not available"
 
+                # Create bill identifier with month (e.g., "Bill 1 (Oct 2024)")
+                bill_month = bill["date"].strftime("%b %Y")
+                bill_identifier = f"Bill {bill_index} ({bill_month})"
+
                 bill_detail = {
+                    "bill_id": bill_identifier,
                     "bill_date": bill["date"].strftime("%d %b %Y"),
                     "due_date": due_date_display if due_date_display else "Not specified",
                     "bill_amount": f"{currency_symbol}{bill['amount']:.2f}",
@@ -533,7 +547,7 @@ async def alternative_credit_check(files: List[UploadFile] = File(...)):
 
             # Build bill-receipt details with consistent format (for rejection response)
             bill_receipt_details = []
-            for bill in bills:
+            for bill_index, bill in enumerate(bills, 1):
                 # Find matching receipt for this bill
                 matched_receipt = None
                 payment_timing = "Not verified"
@@ -556,7 +570,12 @@ async def alternative_credit_check(files: List[UploadFile] = File(...)):
                     except:
                         due_date_display = "Not available"
 
+                # Create bill identifier with month (e.g., "Bill 1 (Oct 2024)")
+                bill_month = bill["date"].strftime("%b %Y")
+                bill_identifier = f"Bill {bill_index} ({bill_month})"
+
                 bill_detail = {
+                    "bill_id": bill_identifier,
                     "bill_date": bill["date"].strftime("%d %b %Y"),
                     "due_date": due_date_display if due_date_display else "Not specified",
                     "bill_amount": f"{currency_symbol}{bill['amount']:.2f}",
@@ -700,7 +719,7 @@ async def alternative_credit_check(files: List[UploadFile] = File(...)):
 
         # Build user-friendly bill-receipt pairs
         bill_receipt_details = []
-        for bill in bills:
+        for bill_index, bill in enumerate(bills, 1):
             # Find matching receipt for this bill
             matched_receipt = None
             payment_timing = "Not verified"
@@ -725,7 +744,12 @@ async def alternative_credit_check(files: List[UploadFile] = File(...)):
                 except:
                     due_date_display = "Not available"
 
+            # Create bill identifier with month (e.g., "Bill 1 (Oct 2024)")
+            bill_month = bill["date"].strftime("%b %Y")
+            bill_identifier = f"Bill {bill_index} ({bill_month})"
+
             bill_detail = {
+                "bill_id": bill_identifier,
                 "bill_date": bill["date"].strftime("%d %b %Y"),
                 "due_date": due_date_display if due_date_display else "Not specified",
                 "bill_amount": f"{currency_symbol}{bill['amount']:.2f}",

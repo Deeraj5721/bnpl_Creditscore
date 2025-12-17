@@ -879,11 +879,37 @@ def get_risk_category(score: int, config: Dict) -> str:
 
 
 def save_interaction_for_learning(interaction_data: Dict) -> bool:
-    """Save interaction data for real-time ML learning"""
+    """Save interaction data for real-time ML learning
+
+    Controlled by config/rules.json -> ml_learning.enabled
+    Set to false during testing, true for production with real data.
+
+    NOTE: This ONLY affects learning/retraining. Does NOT affect:
+    - Bill/receipt extraction
+    - Payment timing detection
+    - Score calculation
+    - Currency detection
+    - Any other current functionality
+    """
     try:
         import os
         import json
         from datetime import datetime
+        from app.rules import load_rules
+
+        # Check if ML learning is enabled in config
+        config = load_rules()
+        ml_config = config.get("ml_learning", {})
+
+        if not ml_config.get("enabled", False):
+            # Learning disabled - skip saving but don't break anything
+            return False
+
+        print("DEBUG: ML learning is ENABLED - saving interaction data")
+
+        # Get config values
+        retrain_interval = ml_config.get("retrain_interval", 50)
+        max_interactions = ml_config.get("max_interactions", 1000)
 
         # Create learning data directory
         learning_dir = "data/learning"
@@ -901,20 +927,22 @@ def save_interaction_for_learning(interaction_data: Dict) -> bool:
                 "last_training_update": None
             }
 
-        # Add new interaction
+        # Add new interaction with timestamp
+        interaction_data["timestamp"] = datetime.now().isoformat()
         learning_data["interactions"].append(interaction_data)
         learning_data["total_count"] += 1
 
-        # Keep only last 1000 interactions for performance
-        if len(learning_data["interactions"]) > 1000:
-            learning_data["interactions"] = learning_data["interactions"][-1000:]
+        # Keep only last N interactions for performance
+        if len(learning_data["interactions"]) > max_interactions:
+            learning_data["interactions"] = learning_data["interactions"][-max_interactions:]
 
         # Save updated data
         with open(learning_file, 'w') as f:
             json.dump(learning_data, f, indent=2)
 
-        # Trigger periodic model update (every 50 interactions)
-        if learning_data["total_count"] % 50 == 0:
+        # Trigger periodic model update based on config interval
+        if learning_data["total_count"] % retrain_interval == 0:
+            print(f"DEBUG: Triggering model retrain (every {retrain_interval} interactions)")
             import threading
             from app.ml_model import retrain_with_recent_data
             training_thread = threading.Thread(
@@ -922,6 +950,7 @@ def save_interaction_for_learning(interaction_data: Dict) -> bool:
                 daemon=True
             )
             training_thread.start()
+            learning_data["last_training_update"] = datetime.now().isoformat()
 
         return True
     except Exception as e:

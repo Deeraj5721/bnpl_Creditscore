@@ -1,0 +1,779 @@
+{
+  "patterns": [
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 53,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.855191256830601,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 54,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8528610354223434,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 54,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8528610354223434,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 53,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.855191256830601,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 54,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8528610354223434,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 51,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8598901098901099,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 51,
+        "arabic_digits": 0,
+        "western_digits": 68,
+        "arabic_ratio": 0.8598901098901099,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 49,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8646408839779005,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 50,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8622589531680441,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 50,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8622589531680441,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 52,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8575342465753425,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 55,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8505434782608695,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 53,
+        "arabic_digits": 0,
+        "western_digits": 68,
+        "arabic_ratio": 0.855191256830601,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 54,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8528610354223434,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 54,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8528610354223434,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 53,
+        "arabic_digits": 0,
+        "western_digits": 68,
+        "arabic_ratio": 0.855191256830601,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 54,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8528610354223434,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 381,
+        "english_chars": 54,
+        "arabic_digits": 0,
+        "western_digits": 73,
+        "arabic_ratio": 0.8758620689655172,
+        "arabic_keywords": 9,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 51,
+        "arabic_digits": 0,
+        "western_digits": 68,
+        "arabic_ratio": 0.8598901098901099,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 49,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8646408839779005,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 381,
+        "english_chars": 53,
+        "arabic_digits": 0,
+        "western_digits": 73,
+        "arabic_ratio": 0.8778801843317973,
+        "arabic_keywords": 9,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 381,
+        "english_chars": 53,
+        "arabic_digits": 0,
+        "western_digits": 73,
+        "arabic_ratio": 0.8778801843317973,
+        "arabic_keywords": 9,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 381,
+        "english_chars": 55,
+        "arabic_digits": 0,
+        "western_digits": 73,
+        "arabic_ratio": 0.8738532110091743,
+        "arabic_keywords": 9,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nاسم المشترك: المستخدم الثاني\nالعنوان: شقة 214، مجمع النخيل السكني، شارع ا",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 313,
+        "english_chars": 55,
+        "arabic_digits": 0,
+        "western_digits": 69,
+        "arabic_ratio": 0.8505434782608695,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 230,
+        "english_chars": 45,
+        "arabic_digits": 0,
+        "western_digits": 53,
+        "arabic_ratio": 0.8363636363636363,
+        "arabic_keywords": 9,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 230,
+        "english_chars": 45,
+        "arabic_digits": 0,
+        "western_digits": 53,
+        "arabic_ratio": 0.8363636363636363,
+        "arabic_keywords": 9,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 230,
+        "english_chars": 45,
+        "arabic_digits": 0,
+        "western_digits": 53,
+        "arabic_ratio": 0.8363636363636363,
+        "arabic_keywords": 9,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 230,
+        "english_chars": 45,
+        "arabic_digits": 0,
+        "western_digits": 53,
+        "arabic_ratio": 0.8363636363636363,
+        "arabic_keywords": 9,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    },
+    {
+      "text_sample": "LOGO\nشركة الكهرباء الوطنية\nإيصال دفع\nاسم المشترك: المستخدم الثاني\nرقم المشترك: CNSMR-00067890\nرقم ال",
+      "detected": "ar",
+      "confidence": 0.7,
+      "signals": {
+        "arabic_chars": 206,
+        "english_chars": 42,
+        "arabic_digits": 0,
+        "western_digits": 49,
+        "arabic_ratio": 0.8306451612903226,
+        "arabic_keywords": 7,
+        "english_keywords": 1,
+        "rtl_markers": 0,
+        "number_style": "western"
+      }
+    }
+  ],
+  "stats": {
+    "total_detections": 48,
+    "languages": {
+      "ar": 48
+    },
+    "avg_confidence": 0.6999999999999998
+  }
+}

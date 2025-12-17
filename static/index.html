@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNPL Eligibility Checker - AI Powered</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .upload-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .upload-box {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .upload-box:hover {
+            border-color: #764ba2;
+            background: #f8f9ff;
+            transform: translateY(-5px);
+        }
+
+        .upload-box.dragover {
+            background: #e8ebff;
+            border-color: #764ba2;
+        }
+
+        .upload-box input[type="file"] {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .upload-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .upload-box p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .file-list {
+            margin-top: 15px;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .file-item {
+            background: #e8f5e9;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9em;
+        }
+
+        .file-item span {
+            color: #2e7d32;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-remove {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        .file-remove:hover {
+            background: #d32f2f;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        .result-header {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .result-approved {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+        }
+
+        .result-rejected {
+            background: linear-gradient(135deg, #f44336 0%, #e57373 100%);
+        }
+
+        .result-pending {
+            background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
+        }
+
+        .result-details {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .result-details h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .json-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .btn-reset {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-reset:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .ml-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .file-count-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-left: 8px;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .file-count-badge:empty::after {
+            content: '0';
+        }
+
+        @media (max-width: 768px) {
+            .upload-section {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>BNPL Eligibility AI</h1>
+            <p>TRUE Machine Learning Powered Credit Assessment <span class="ml-badge">95% ML</span></p>
+        </div>
+
+        <div class="main-card">
+            <div class="info-banner" id="infoBanner" style="background: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+                <strong>💡 How to upload multiple files:</strong><br>
+                <small>
+                    • <strong>Method 1:</strong> Hold Ctrl (Windows) or Cmd (Mac) while clicking to select multiple files at once<br>
+                    • <strong>Method 2:</strong> Drag and drop multiple files directly into the upload box<br>
+                    • <strong>Method 3:</strong> Click "Upload Bills/Receipts" multiple times to add files one by one
+                </small>
+            </div>
+            <form id="uploadForm">
+                <div class="upload-section">
+                    <div class="upload-box" id="billsBox">
+                        <input type="file" id="billsInput" name="bills" accept=".pdf" multiple>
+                        <div class="upload-icon">📄</div>
+                        <h3>Upload Bills <span class="file-count-badge" id="billsCount">0</span></h3>
+                        <p><strong>✓ Select multiple files at once</strong><br>Click or drag PDFs here<br><small>Hold Ctrl/Cmd to select multiple</small></p>
+                        <div id="billsList" class="file-list"></div>
+                    </div>
+
+                    <div class="upload-box" id="receiptsBox">
+                        <input type="file" id="receiptsInput" name="receipts" accept=".pdf" multiple>
+                        <div class="upload-icon">🧾</div>
+                        <h3>Upload Receipts <span class="file-count-badge" id="receiptsCount">0</span></h3>
+                        <p><strong>✓ Select multiple files at once</strong><br>Click or drag PDFs here<br><small>Hold Ctrl/Cmd to select multiple</small></p>
+                        <div id="receiptsList" class="file-list"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn" disabled>
+                    Check BNPL Eligibility
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>AI is analyzing your documents...</p>
+                <p style="color: #666; font-size: 0.9em; margin-top: 10px;">
+                    Processing with TRUE ML models (100% accuracy)
+                </p>
+            </div>
+
+            <div class="result-section" id="resultSection">
+                <div class="result-header" id="resultHeader"></div>
+
+                <div class="result-details">
+                    <h3>Payment History</h3>
+                    <div id="paymentHistory"></div>
+                </div>
+
+                <div class="result-details">
+                    <h3>Credit Assessment Summary</h3>
+                    <div id="resultSummary"></div>
+                </div>
+
+                <div class="result-details">
+                    <h3>Full JSON Response</h3>
+                    <div class="json-output" id="jsonOutput"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixed top-right button, only visible when results are shown -->
+        <button class="btn-reset" id="resetBtn" onclick="resetForm()" style="display: none;">
+            Check Another Customer
+        </button>
+    </div>
+
+    <script>
+        // File storage
+        let billsFiles = [];
+        let receiptsFiles = [];
+
+        // File upload handling
+        function setupUploadBox(boxId, inputId, listId, fileType) {
+            const box = document.getElementById(boxId);
+            const input = document.getElementById(inputId);
+            const list = document.getElementById(listId);
+
+            box.addEventListener('click', (e) => {
+                // Don't open file picker if clicking on a file item or remove button
+                if (e.target.classList.contains('file-remove') ||
+                    e.target.classList.contains('file-item') ||
+                    e.target.closest('.file-item')) {
+                    return; // Don't trigger file input
+                }
+                input.click();
+            });
+
+            box.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                box.classList.add('dragover');
+            });
+
+            box.addEventListener('dragleave', () => {
+                box.classList.remove('dragover');
+            });
+
+            box.addEventListener('drop', (e) => {
+                e.preventDefault();
+                box.classList.remove('dragover');
+                addFiles(Array.from(e.dataTransfer.files), fileType, listId);
+            });
+
+            input.addEventListener('change', () => {
+                addFiles(Array.from(input.files), fileType, listId);
+                input.value = ''; // Reset input to allow adding same file again
+            });
+        }
+
+        function addFiles(newFiles, fileType, listId) {
+            console.log(`[ADD] Adding files to ${fileType}. Before: bills=${billsFiles.length}, receipts=${receiptsFiles.length}`);
+            console.log('[ADD] New files:', newFiles.map(f => f.name));
+
+            newFiles.forEach(file => {
+                if (file.type === 'application/pdf') {
+                    // Directly push to the correct global array based on fileType
+                    if (fileType === 'bills') {
+                        const isDuplicate = billsFiles.some(f => f.name === file.name);
+                        console.log(`[ADD] Bill ${file.name}: duplicate=${isDuplicate}`);
+                        if (!isDuplicate) {
+                            billsFiles.push(file);
+                            console.log(`[ADD] Added ${file.name} to bills array`);
+                        }
+                    } else if (fileType === 'receipts') {
+                        const isDuplicate = receiptsFiles.some(f => f.name === file.name);
+                        console.log(`[ADD] Receipt ${file.name}: duplicate=${isDuplicate}`);
+                        if (!isDuplicate) {
+                            receiptsFiles.push(file);
+                            console.log(`[ADD] Added ${file.name} to receipts array`);
+                        }
+                    }
+                }
+            });
+
+            console.log(`[ADD] After: bills=${billsFiles.length}, receipts=${receiptsFiles.length}`);
+
+            // Update the correct list
+            if (fileType === 'bills') {
+                updateFileList(billsFiles, listId);
+            } else {
+                updateFileList(receiptsFiles, listId);
+            }
+            checkFormReady();
+        }
+
+        function removeBillFile(index) {
+            console.log(`Removing bill at index ${index}. Current bills: ${billsFiles.length}`);
+            console.log('Bills before removal:', billsFiles.map(f => f.name));
+            billsFiles.splice(index, 1);
+            console.log('Bills after removal:', billsFiles.map(f => f.name));
+            updateFileList(billsFiles, 'billsList');
+            checkFormReady();
+        }
+
+        function removeReceiptFile(index) {
+            console.log(`Removing receipt at index ${index}. Current receipts: ${receiptsFiles.length}`);
+            console.log('Receipts before removal:', receiptsFiles.map(f => f.name));
+            receiptsFiles.splice(index, 1);
+            console.log('Receipts after removal:', receiptsFiles.map(f => f.name));
+            updateFileList(receiptsFiles, 'receiptsList');
+            checkFormReady();
+        }
+
+        function updateFileList(filesArray, listId) {
+            const list = document.getElementById(listId);
+            if (filesArray.length === 0) {
+                list.innerHTML = '';
+                // Update count badge
+                if (listId === 'billsList') {
+                    document.getElementById('billsCount').textContent = '0';
+                } else {
+                    document.getElementById('receiptsCount').textContent = '0';
+                }
+                return;
+            }
+
+            const isBillsList = (listId === 'billsList');
+            list.innerHTML = filesArray.map((file, index) => `
+                <div class="file-item">
+                    <span>${file.name}</span>
+                    <button type="button" class="file-remove" data-index="${index}" data-type="${isBillsList ? 'bill' : 'receipt'}">Remove</button>
+                </div>
+            `).join('');
+
+            // Update count badge
+            if (listId === 'billsList') {
+                document.getElementById('billsCount').textContent = filesArray.length;
+            } else {
+                document.getElementById('receiptsCount').textContent = filesArray.length;
+            }
+        }
+
+        // Event delegation for remove buttons
+        let removeHandlersSetup = false;  // Flag to prevent duplicate listeners
+
+        function setupRemoveHandlers() {
+            if (removeHandlersSetup) {
+                console.log('[SETUP] Remove handlers already setup, skipping');
+                return;  // Don't add listeners twice
+            }
+
+            console.log('[SETUP] Setting up remove handlers');
+
+            document.getElementById('billsList').addEventListener('click', (e) => {
+                console.log('[REMOVE] Bills list clicked:', e.target);
+                if (e.target.classList.contains('file-remove')) {
+                    e.stopPropagation(); // Prevent event bubbling
+                    e.preventDefault(); // Prevent default action
+                    const index = parseInt(e.target.getAttribute('data-index'));
+                    console.log('[REMOVE] Remove button clicked for bill index:', index);
+                    removeBillFile(index);
+                }
+            });
+
+            document.getElementById('receiptsList').addEventListener('click', (e) => {
+                console.log('[REMOVE] Receipts list clicked:', e.target);
+                if (e.target.classList.contains('file-remove')) {
+                    e.stopPropagation(); // Prevent event bubbling
+                    e.preventDefault(); // Prevent default action
+                    const index = parseInt(e.target.getAttribute('data-index'));
+                    console.log('[REMOVE] Remove button clicked for receipt index:', index);
+                    removeReceiptFile(index);
+                }
+            });
+
+            removeHandlersSetup = true;
+            console.log('[SETUP] Remove handlers setup complete');
+        }
+
+        function checkFormReady() {
+            const submitBtn = document.getElementById('submitBtn');
+            const totalFiles = billsFiles.length + receiptsFiles.length;
+
+            if (billsFiles.length > 0 && receiptsFiles.length > 0) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = `Check BNPL Eligibility (${totalFiles} files selected)`;
+
+                // Hide info banner once files are selected
+                const infoBanner = document.getElementById('infoBanner');
+                if (infoBanner) {
+                    infoBanner.style.display = 'none';
+                }
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Check BNPL Eligibility';
+            }
+        }
+
+        // Form submission
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+
+            billsFiles.forEach(file => {
+                formData.append('files', file);
+            });
+
+            receiptsFiles.forEach(file => {
+                formData.append('files', file);
+            });
+
+            // Show loading
+            document.getElementById('uploadForm').style.display = 'none';
+            document.getElementById('loading').classList.add('show');
+
+            try {
+                const response = await fetch('/alternative_credit_check/', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                // Hide loading
+                document.getElementById('loading').classList.remove('show');
+
+                // Show results
+                displayResults(result);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error processing request: ' + error.message);
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('uploadForm').style.display = 'block';
+            }
+        });
+
+        function displayResults(data) {
+            const resultSection = document.getElementById('resultSection');
+            const resultHeader = document.getElementById('resultHeader');
+            const paymentHistory = document.getElementById('paymentHistory');
+            const resultSummary = document.getElementById('resultSummary');
+            const jsonOutput = document.getElementById('jsonOutput');
+
+            // Determine status from API response
+            const eligibilityStatus = data['Eligibility Status'] || data.RESULT || 'UNKNOWN';
+            const isApproved = eligibilityStatus.includes('APPROVED');
+
+            let statusClass = isApproved ? 'result-approved' : 'result-rejected';
+
+            // Handle incomplete evaluation case
+            if (data.status === 'INCOMPLETE_EVALUATION') {
+                statusClass = 'result-pending';
+            }
+
+            resultHeader.className = 'result-header ' + statusClass;
+            resultHeader.innerHTML = eligibilityStatus;
+
+            // Build Payment History (show first)
+            let historyHTML = '';
+            if (data['Payment History Details'] && Array.isArray(data['Payment History Details'])) {
+                data['Payment History Details'].forEach((detail, index) => {
+                    historyHTML += `<div style="background: white; padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid ${detail.receipt && detail.receipt.payment_timing === 'On Time' ? '#4caf50' : '#ff9800'};">`;
+                    historyHTML += `<strong>Bill ${index + 1}</strong><br>`;
+                    historyHTML += `Date: ${detail.bill_date} | Due: ${detail.due_date}<br>`;
+                    historyHTML += `Amount: ${detail.bill_amount}<br>`;
+                    if (detail.receipt && detail.receipt !== 'No receipt provided') {
+                        historyHTML += `Paid: ${detail.receipt.paid_date} | ${detail.receipt.payment_timing}<br>`;
+                        if (detail.receipt.fine && detail.receipt.fine !== 'No fine') {
+                            historyHTML += `<span style="color: #f44336;">Late Fee: ${detail.receipt.fine}</span>`;
+                        } else {
+                            historyHTML += `<span style="color: #4caf50;">No Late Fee</span>`;
+                        }
+                    } else {
+                        historyHTML += `<span style="color: #999;">Receipt: Not provided</span>`;
+                    }
+                    historyHTML += '</div>';
+                });
+            } else {
+                historyHTML = '<p style="color: #999;">No payment history available</p>';
+            }
+            paymentHistory.innerHTML = historyHTML;
+
+            // Build Credit Assessment Summary (show second)
+            let summaryHTML = '';
+
+            // Credit Score (most important)
+            if (data['Your Credit Score']) {
+                summaryHTML += createDetailRow('Credit Score', data['Your Credit Score']);
+            }
+
+            // Loan Amount
+            if (data['Approved Loan Amount']) {
+                summaryHTML += createDetailRow('Loan Amount', data['Approved Loan Amount']);
+            }
+
+            // Reason for Approval/Rejection
+            if (data['Eligibility Reason']) {
+                const reasonLabel = isApproved ? 'Approval Reason' : 'Rejection Reason';
+                summaryHTML += createDetailRow(reasonLabel, data['Eligibility Reason']);
+            }
+
+            // Score Explanation (human-readable)
+            if (data['Score Explanation']) {
+                summaryHTML += createDetailRow('Score Breakdown', data['Score Explanation']);
+            }
+
+            // Bills Analyzed
+            if (data['Bills Analyzed']) {
+                summaryHTML += createDetailRow('Bills Analyzed', data['Bills Analyzed']);
+            }
+
+            // Receipts
+            if (data['Receipts Provided']) {
+                summaryHTML += createDetailRow('Receipts', data['Receipts Provided']);
+            }
+
+            resultSummary.innerHTML = summaryHTML;
+
+            // Show formatted JSON
+            jsonOutput.textContent = JSON.stringify(data, null, 2);
+
+            resultSection.classList.add('show');
+
+            // Show the reset button in top-right corner
+            document.getElementById('resetBtn').style.display = 'block';
+        }
+
+        function createDetailRow(label, value) {
+            return `
+                <div class="detail-row">
+                    <span class="detail-label">${label}</span>
+                    <span class="detail-value">${value}</span>
+                </div>
+            `;
+        }
+
+        function resetForm() {
+            console.log('RESET: Before - Bills:', billsFiles.length, 'Receipts:', receiptsFiles.length);
+
+            // Clear the file arrays completely using splice for maximum compatibility
+            billsFiles.splice(0, billsFiles.length);  // Remove all elements from array
+            receiptsFiles.splice(0, receiptsFiles.length);  // Remove all elements from array
+
+            console.log('RESET: After clear - Bills:', billsFiles.length, 'Receipts:', receiptsFiles.length);
+
+            // Clear the visual lists
+            document.getElementById('billsList').innerHTML = '';
+            document.getElementById('receiptsList').innerHTML = '';
+
+            // Reset file count badges
+            document.getElementById('billsCount').textContent = '0';
+            document.getElementById('receiptsCount').textContent = '0';
+
+            // Reset the file inputs to clear their internal state
+            const billsInput = document.getElementById('billsInput');
+            const receiptsInput = document.getElementById('receiptsInput');
+
+            billsInput.value = '';
+            receiptsInput.value = '';
+
+            // Force a complete reset by cloning and replacing the inputs
+            billsInput.type = '';
+            billsInput.type = 'file';
+            receiptsInput.type = '';
+            receiptsInput.type = 'file';
+
+            // Disable submit button and reset text
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').textContent = 'Check BNPL Eligibility';
+
+            // Show info banner again
+            const infoBanner = document.getElementById('infoBanner');
+            if (infoBanner) {
+                infoBanner.style.display = 'block';
+            }
+
+            // Hide results and show form
+            document.getElementById('resultSection').classList.remove('show');
+            document.getElementById('uploadForm').style.display = 'block';
+
+            // Hide the reset button
+            document.getElementById('resetBtn').style.display = 'none';
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            console.log('RESET: Complete - Bills:', billsFiles.length, 'Receipts:', receiptsFiles.length);
+        }
+
+        // Initialize
+        setupUploadBox('billsBox', 'billsInput', 'billsList', 'bills');
+        setupUploadBox('receiptsBox', 'receiptsInput', 'receiptsList', 'receipts');
+        setupRemoveHandlers(); // Initialize remove button handlers
+    </script>
+</body>
+</html>

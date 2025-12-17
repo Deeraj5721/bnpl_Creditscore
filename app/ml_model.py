@@ -743,6 +743,7 @@ def predict_payment_timing_ml(bill: Dict, receipt: Dict) -> Tuple[str, float]:
 def _extract_payment_timing_features(bill, receipt) -> Dict:
     """Extract features from bill and receipt for ML prediction"""
     # Get dates - handle both dict and dataclass objects
+    # PRIORITY: due_date first (contains actual payment deadline)
     if hasattr(bill, 'due_date'):
         due_date = bill.due_date or getattr(bill, 'date', None) or getattr(bill, 'bill_date', None)
     else:
@@ -753,12 +754,28 @@ def _extract_payment_timing_features(bill, receipt) -> Dict:
     else:
         payment_date = receipt.get('payment_date') or receipt.get('date')
 
+    # Handle date range strings like "01 Oct 2024 to 04 Nov 2024"
+    # We need the END date (after "to") for comparison
+    if isinstance(due_date, str) and ' to ' in due_date:
+        parts = due_date.split(' to ')
+        if len(parts) == 2:
+            due_date = parts[1].strip()  # Use the end date
+            print(f"[ML] Extracted end date from range: {due_date}")
+
     # Parse dates
     if isinstance(due_date, str):
         try:
+            # Try ISO format first
             due_dt = datetime.fromisoformat(due_date.replace('/', '-').split()[0])
         except:
+            # Try common date formats
             due_dt = None
+            for fmt in ['%d %b %Y', '%d %B %Y', '%d-%m-%Y', '%d/%m/%Y', '%Y-%m-%d']:
+                try:
+                    due_dt = datetime.strptime(due_date, fmt)
+                    break
+                except:
+                    continue
     elif isinstance(due_date, datetime):
         due_dt = due_date
     else:

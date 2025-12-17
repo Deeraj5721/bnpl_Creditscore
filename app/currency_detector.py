@@ -82,7 +82,16 @@ CURRENCY_DATABASE = {
     },
     "SAR": {
         "symbols": ["ر.س", "ريال", "SAR", "SR", "Riyal", "Riyals", "Saudi Riyal"],
-        "patterns": [r"ر\.س\s*[\d,]+\.?\d*", r"SAR\s*[\d,]+\.?\d*", r"SR\s*[\d,]+\.?\d*", r"ريال\s*[\d,]+\.?\d*"],
+        # More flexible patterns - amount can come before or after symbol
+        "patterns": [
+            r"ر\.س\s*[\d,]+\.?\d*",           # ر.س 150.00
+            r"[\d,]+\.?\d*\s*ر\.س",           # 150.00 ر.س
+            r"SAR\s*[\d,]+\.?\d*",            # SAR 150.00
+            r"[\d,]+\.?\d*\s*SAR",            # 150.00 SAR
+            r"SR\s*[\d,]+\.?\d*",             # SR 150.00
+            r"ريال\s*[\d,]+\.?\d*",           # ريال 150.00
+            r"[\d,]+\.?\d*\s*ريال",           # 150.00 ريال
+        ],
         "rate": 0.27,  # 1 SAR = 0.27 USD (approximate)
         "regions": ["SA", "Saudi Arabia", "KSA", "Saudi", "المملكة العربية السعودية"]
     }
@@ -93,61 +102,151 @@ def detect_currency_from_text(text: str) -> Dict[str, any]:
     """
     Detect currency from document text
     Returns: {currency_code, confidence, symbols_found, region}
+
+    IMPROVED: Better detection logic that:
+    1. Prioritizes explicit currency symbols found in amounts
+    2. Requires pattern matches (not just keyword matches) for higher confidence
+    3. Handles Arabic documents properly
     """
     text_upper = text.upper()
     currency_matches = {}
+
+    # FIRST: Check if document contains Arabic text (strong indicator for SAR)
+    has_arabic = bool(re.search(r'[\u0600-\u06FF]', text))  # Arabic Unicode range
+    if has_arabic:
+        print(f"DEBUG Currency: Arabic text detected in document")
 
     # Check for each currency
     for currency_code, currency_info in CURRENCY_DATABASE.items():
         score = 0
         found_symbols = []
+        has_pattern_match = False  # Track if we found actual currency patterns in amounts
 
-        # Check for symbols and keywords
-        for symbol in currency_info["symbols"]:
-            if symbol.upper() in text_upper:
-                score += 2
-                found_symbols.append(symbol)
-
-        # Check for patterns (amounts with currency symbols)
+        # Check for patterns FIRST (amounts with currency symbols) - MOST RELIABLE
         for pattern in currency_info["patterns"]:
             matches = re.findall(pattern, text, re.IGNORECASE)
             if matches:
-                score += len(matches) * 3  # Higher weight for amount patterns
+                has_pattern_match = True
+                score += len(matches) * 5  # Higher weight for amount patterns
                 found_symbols.extend(matches[:3])  # Limit to first 3 matches
+
+        # Check for standalone symbols/keywords
+        for symbol in currency_info["symbols"]:
+            if symbol in text:
+                # Arabic symbols get high score if found
+                if symbol in ["ر.س", "ريال"]:
+                    score += 10  # High score for Arabic currency symbols
+                    if symbol not in found_symbols:
+                        found_symbols.append(symbol)
+                elif symbol in ["₹", "$", "€", "£", "¥"]:
+                    score += 3  # Common symbols
+                    if symbol not in found_symbols:
+                        found_symbols.append(symbol)
+            elif symbol.upper() in text_upper:
+                score += 1  # Keyword matches (SAR, USD, etc.)
+                if symbol not in found_symbols:
+                    found_symbols.append(symbol)
 
         # Check for regions mentioned
         for region in currency_info["regions"]:
-            if region.upper() in text_upper:
-                score += 1
+            if region.upper() in text_upper or region in text:
+                score += 2  # Region matches
 
-        if score > 0:
+        # BONUS: If Arabic text detected and this is SAR, give extra weight
+        if has_arabic and currency_code == "SAR":
+            score += 15  # Strong bonus for Arabic documents
+            if "ر.س" not in found_symbols:
+                found_symbols.append("ر.س")
+
+        # Only include if we have meaningful matches
+        # Require either a pattern match OR a score >= 5 (to avoid false positives)
+        if score > 0 and (has_pattern_match or score >= 5):
             currency_matches[currency_code] = {
                 "score": score,
                 "symbols_found": found_symbols[:5],  # Limit symbols
-                "confidence": min(score * 10, 100)  # Cap confidence at 100%
+                "confidence": min(score * 5, 100),  # Adjusted confidence calculation
+                "has_pattern_match": has_pattern_match
             }
 
-    # Return best match
+    # Return best match - prefer currencies with actual pattern matches
     if currency_matches:
-        best_currency = max(currency_matches.items(), key=lambda x: x[1]["score"])
+        # Sort by: 1) has_pattern_match (True first), 2) score (descending)
+        sorted_currencies = sorted(
+            currency_matches.items(),
+            key=lambda x: (x[1].get("has_pattern_match", False), x[1]["score"]),
+            reverse=True
+        )
+        best_currency = sorted_currencies[0]
         currency_code = best_currency[0]
         match_info = best_currency[1]
+
+        # Determine the best symbol to use based on what was found in the document
+        symbols_found = match_info["symbols_found"]
+        best_symbol = None
+
+        # Note: has_arabic is already defined at function level (checks original text)
+
+        if symbols_found:
+            # Try to find a clean symbol (not a full amount string)
+            # Priority: Arabic symbols first if Arabic text detected, then other symbols
+            if has_arabic:
+                # For Arabic documents, prioritize Arabic currency symbols
+                arabic_priority = ["ر.س", "ريال"]
+                for arabic_sym in arabic_priority:
+                    for sym in symbols_found:
+                        if arabic_sym in str(sym):
+                            best_symbol = arabic_sym
+                            break
+                    if best_symbol:
+                        break
+
+            # If no Arabic symbol found (or not Arabic doc), check other symbols
+            if not best_symbol:
+                for sym in symbols_found:
+                    sym_str = str(sym)
+                    # Check for known currency symbols (preserve them exactly)
+                    known_symbols = ["ر.س", "ريال", "₹", "$", "€", "£", "¥", "SAR", "SR", "USD", "Rs.", "Rs", "INR"]
+                    for known in known_symbols:
+                        if known in sym_str:
+                            best_symbol = known
+                            break
+                    if best_symbol:
+                        break
+
+                    # Extract just the currency symbol from amount strings like "₹1500" or "SAR 100"
+                    # Keep dots for currency symbols like Rs. and ر.س
+                    clean_sym = re.sub(r'[\d,\s]+', '', sym_str).strip()
+                    # Remove trailing dots only if not a known pattern
+                    if clean_sym.endswith('..'):
+                        clean_sym = clean_sym[:-1]
+                    if clean_sym and len(clean_sym) <= 10:
+                        best_symbol = clean_sym
+                        break
+
+            # If no clean symbol found, use the first one
+            if not best_symbol and symbols_found:
+                first_sym = str(symbols_found[0])
+                clean_sym = re.sub(r'[\d,\s]+', '', first_sym).strip()
+                if clean_sym:
+                    best_symbol = clean_sym
 
         return {
             "currency_code": currency_code,
             "confidence": match_info["confidence"],
             "symbols_found": match_info["symbols_found"],
+            "best_symbol": best_symbol,  # The actual symbol found in document
             "exchange_rate": CURRENCY_DATABASE[currency_code]["rate"],
             "detected_from": "text_analysis"
         }
     else:
-        # Default to USD if no currency detected
+        # Default - no currency detected, will use fallback in main.py
         return {
-            "currency_code": "USD",
+            "currency_code": None,  # Let main.py decide default
             "confidence": 0,
             "symbols_found": [],
+            "best_symbol": None,
             "exchange_rate": 1.0,
-            "detected_from": "default"
+            "detected_from": "none_detected"
         }
 
 
@@ -213,12 +312,47 @@ def get_currency_info(currency_code: str) -> Dict:
     return CURRENCY_DATABASE.get(currency_code, CURRENCY_DATABASE["USD"])
 
 
-def get_currency_symbol(currency_code: str) -> str:
-    """Get the primary currency symbol for a given currency code"""
-    currency_info = CURRENCY_DATABASE.get(currency_code, CURRENCY_DATABASE["USD"])
-    symbols = currency_info.get("symbols", ["$"])
-    # Return the first symbol (usually the native symbol)
-    return symbols[0] if symbols else "$"
+def get_currency_symbol(currency_code: str, detected_symbol: str = None) -> str:
+    """
+    Get the currency symbol for a given currency code
+
+    Args:
+        currency_code: The detected currency code (e.g., "SAR", "INR")
+        detected_symbol: The actual symbol found in the document (optional)
+
+    Returns:
+        The most appropriate symbol to display:
+        - If detected_symbol is provided and valid, use it
+        - Otherwise, use a sensible default for the currency
+    """
+    # If we detected a specific symbol in the document, use it
+    if detected_symbol:
+        # Clean up the detected symbol
+        detected_symbol = detected_symbol.strip()
+        if detected_symbol and len(detected_symbol) <= 10:  # Reasonable length
+            # Add space after symbol if it doesn't end with space and is alphabetic
+            if detected_symbol[-1].isalpha() or detected_symbol in ["ر.س", "ريال"]:
+                return detected_symbol + " "
+            return detected_symbol
+
+    # Fallback to default symbols based on currency code
+    default_symbols = {
+        "USD": "$",
+        "INR": "₹",
+        "EUR": "€",
+        "GBP": "£",
+        "JPY": "¥",
+        "CAD": "C$",
+        "AUD": "A$",
+        "CHF": "CHF ",
+        "CNY": "¥",
+        "BRL": "R$",
+        "MXN": "MX$",
+        "SGD": "S$",
+        "SAR": "ر.س ",  # Use Arabic symbol for SAR
+    }
+
+    return default_symbols.get(currency_code, currency_code + " ")
 
 
 def detect_and_normalize_currency(text: str, amounts: Dict, currency_settings: Dict = None) -> Dict:

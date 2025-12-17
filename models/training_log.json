@@ -1,21 +1,17 @@
 {
-  "last_training": "2025-09-18T10:24:10.365717",
-  "rules_hash": "6883152085321399452",
-  "training_samples": 1005,
-  "last_sample_count": 1005,
-  "model_performance": {
-    "mse": 504.1507951655127,
-    "r2_score": 0.9760650117799691,
-    "features_used": [
-      "total_amount",
-      "overdue_count",
-      "avg_monthly",
-      "income",
-      "primary_balance",
-      "balance_confidence",
-      "has_valid_date",
-      "date_score_adjustment"
-    ]
+  "training_date": "2025-12-17T13:00:14.895467",
+  "dataset": {
+    "total_records": 9032,
+    "total_users": 500,
+    "late_payments": 1552,
+    "on_time_payments": 7480
   },
-  "retrain_reason": "Business rules have changed"
+  "models_trained": [
+    "enhanced_credit_model.pkl",
+    "credit_model.pkl",
+    "payment_timing_ai.pkl"
+  ],
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "sklearn_version": "1.8.0",
+  "xgboost_version": "3.1.2"
 }
