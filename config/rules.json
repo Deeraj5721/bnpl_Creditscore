@@ -151,7 +151,7 @@
           "consistent_amount_bonus": 30,
           "late_payment_penalty": -80,
           "very_late_penalty": -120,
-          "max_allowed_late_payments": 3,
+          "max_allowed_late_payments": 1,
           "max_rule_points": 420,
           "scoring_profile": "balanced"
         },
@@ -206,7 +206,7 @@
           "payment_consistency_bonus": 30,
           "plan_upgrade_bonus": 20,
           "late_payment_penalty": -75,
-          "max_allowed_late_payments": 3,
+          "max_allowed_late_payments": 1,
           "max_rule_points": 420
         },
         "ml_scoring": {
@@ -242,7 +242,7 @@
           "consistent_amount_bonus": 30,
           "late_payment_penalty": -80,
           "very_late_penalty": -120,
-          "max_allowed_late_payments": 3,
+          "max_allowed_late_payments": 1,
           "max_rule_points": 420,
           "scoring_profile": "balanced"
         },
@@ -280,7 +280,7 @@
           "consistent_amount_bonus": 40,
           "late_payment_penalty": -100,
           "very_late_penalty": -150,
-          "max_allowed_late_payments": 3,
+          "max_allowed_late_payments": 1,
           "max_rule_points": 420,
           "scoring_profile": "strict"
         },
@@ -318,7 +318,7 @@
           "consistent_amount_bonus": 30,
           "late_payment_penalty": -80,
           "very_late_penalty": -120,
-          "max_allowed_late_payments": 3,
+          "max_allowed_late_payments": 1,
           "max_rule_points": 420,
           "scoring_profile": "balanced"
         },
@@ -436,12 +436,7 @@
       "core_ml_weights": false,
       "security_rules": false
     },
-    "late_payment_policy": {
-      "description": "Admin configurable late payment tolerance",
-      "current_limit": 1,
-      "recommended_range": "1-3",
-      "note": "Currently set to 1 for testing - can be increased for production"
-    }
+    "note": "Late payment limits are configured per-category in enabled_bill_categories.*.rule_scoring.max_allowed_late_payments (default: 3)"
   },
 
   "receipt_verification": {
